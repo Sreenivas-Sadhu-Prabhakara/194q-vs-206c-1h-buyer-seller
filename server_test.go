@@ -88,7 +88,19 @@ func TestDecideEndpoint(t *testing.T) {
 
 func TestDamagedFileIsRefused(t *testing.T) {
 	dir := t.TempDir()
-	for name, body := range map[string]string{"empty.json": "", "cut.json": `{"version":1,"entries":[{"seq":1`, "gap.json": `{"version":1,"entries":[{"seq":2}]}`} {
+	// Review: entries that parse as JSON but could never have been recorded must
+	// be refused too: they replayed into wrong totals or crashed every page.
+	party := `{"seq":1,"kind":"party","name":"A","role":"supplier"}`
+	bad := func(entry string) string { return `{"version":1,"entries":[` + party + `,` + entry + `]}` }
+	for name, body := range map[string]string{"empty.json": "", "cut.json": `{"version":1,"entries":[{"seq":1`, "gap.json": `{"version":1,"entries":[{"seq":2}]}`,
+		"no-date.json":       bad(`{"seq":2,"kind":"invoice","party":1,"paise":100}`),
+		"bad-date.json":      bad(`{"seq":2,"kind":"invoice","party":1,"date":"26-4-10","paise":100}`),
+		"no-party.json":      bad(`{"seq":2,"kind":"invoice","party":42,"date":"2026-05-01","paise":100}`),
+		"unknown-kind.json":  bad(`{"seq":2,"kind":"edit","party":1,"date":"2026-05-01","paise":100}`),
+		"negative.json":      bad(`{"seq":2,"kind":"invoice","party":1,"date":"2026-05-01","paise":-100}`),
+		"bad-answer.json":    bad(`{"seq":2,"kind":"fact","fy":"2026-27","over":"maybe"}`),
+		"over-deducted.json": bad(`{"seq":2,"kind":"invoice","party":1,"date":"2026-05-01","paise":100,"deducted":1000}`),
+	} {
 		p := filepath.Join(dir, name)
 		os.WriteFile(p, []byte(body), 0o600)
 		if _, err := OpenStore(p); err == nil {
@@ -103,5 +115,25 @@ func TestUIServed(t *testing.T) {
 	s.ServeHTTP(rec, httptest.NewRequest("GET", "/", nil))
 	if rec.Code != 200 || !strings.Contains(rec.Body.String(), "Content-Security-Policy") {
 		t.Errorf("index not served: %d", rec.Code)
+	}
+}
+
+// Review: at 390px the year tiles split "Rs 65,00,000.00" across lines (a
+// crore figure could break between digits), and the printed ledger lost its
+// Rate, Tax due and Deducted columns because the 940px desktop width also
+// matched an A4 page. Browser-checked; these lines keep the two rules in place.
+func TestAmountsStayWholeAndPrintFits(t *testing.T) {
+	raw, err := fs.ReadFile(webFiles, "web/assets/app.css")
+	if err != nil {
+		t.Fatal(err)
+	}
+	css := string(raw)
+	tile := css[strings.Index(css, ".counts .c .n {"):]
+	tile = tile[:strings.Index(tile, "}")]
+	if !strings.Contains(tile, "white-space: nowrap") || strings.Contains(tile, "anywhere") {
+		t.Errorf("tile amounts must not break: %s", tile)
+	}
+	if strings.Contains(css, "@media (min-width: 701px)") || !strings.Contains(css, "@media screen and (min-width: 701px)") {
+		t.Error("the 940px ledger width must apply on screen only, never to a printed page")
 	}
 }

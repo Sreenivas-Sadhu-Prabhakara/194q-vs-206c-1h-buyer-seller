@@ -47,10 +47,22 @@ func OpenStore(path string) (*Store, error) {
 	if loaded.Version != 1 {
 		return nil, fmt.Errorf("the data file %s has version %d, which this tool does not read", absolute, loaded.Version)
 	}
+	// Every entry must pass again the checks it passed when it was recorded, and
+	// read back unchanged: a damaged entry (no date, an unknown kind, a negative
+	// amount, a party that is not there) is refused, never replayed into a total.
+	check := tds.Log{Version: 1, Entries: []tds.Entry{}}
 	for i, e := range loaded.Entries {
 		if e.Seq != i+1 {
 			return nil, fmt.Errorf("the data file %s is damaged: entry %d carries number %d; put your backup copy in its place", absolute, i+1, e.Seq)
 		}
+		next, err := tds.Append(check, e, e.Recorded, "9999-12-31") // entries were checked against the date they were recorded
+		if err == nil && next.Entries[i] != e {
+			err = errors.New("it does not read back as it was saved")
+		}
+		if err != nil {
+			return nil, fmt.Errorf("the data file %s is damaged at entry %d (%v): put your backup copy in its place", absolute, i+1, err)
+		}
+		check = next
 	}
 	if loaded.Entries == nil {
 		loaded.Entries = []tds.Entry{}

@@ -40,6 +40,7 @@ All figures live in one file, `internal/tds/rules.go`. They are compiled in, not
 | Forms: 26Q / 16A up to March 2026; 140 / 131 from April 2026; TCS 27EQ / 27D | by entry date | [BCAS comparison](https://bcasonline.org/wp-content/uploads/2026/04/Convergence-Divergence-Provisions-Procedures-of-TDS-and-TCS-Changes-in-Income-Tax-Act-2025-vs-Income-Tax-Act-1961.pdf) (22 Dec 2026) |
 | Invoice counted without GST shown separately; advance counted whole (CBDT Circular 13/2021, 1961 Act) | — | [TaxGuru summary](https://taxguru.in/income-tax/summary-cbdt-circular-no-13-2021-section-194q.html) (29 Dec 2026). **Not confirmed for the 2025 Act: check current rules** |
 | 206C(1H): full receipt counted, GST included (CBDT Circular 17/2020) | — | [Mondaq](https://www.mondaq.com/india/tax-authorities/1616972/tcs-on-sale-of-goods-overview-and-faqs) (29 Dec 2026) |
+| Higher rate for non-filers, ss. 206AB / 206CCA: omitted from 1 April 2025 (Finance Act 2025). Not applied; every verdict dated before 1 April 2025 is marked "not checked" for it | — | [TaxGuru, Finance Bill 2025 memorandum](https://taxguru.in/income-tax/budget-2025-removal-higher-tds-tcs-non-filers-april-2025.html) (29 Dec 2026) |
 | Interest for tax not deducted, quoted in a warning and not computed: s. 398 (2025), 201(1A) before | 1% a month or part | [aubsp.com s. 398](https://www.aubsp.com/income-tax-act-2025-section-398) (22 Dec 2026) |
 
 Rounding is the tool's own choice: tax is rounded to the paisa, half up, on each entry, and never to the rupee. If the threshold is crossed by so little that the tax rounds to nil, the tool says so.
@@ -63,7 +64,7 @@ The data file is written with owner-only permissions (0600). It holds party name
 - It does not work out interest, the late-statement fee (s. 427) or deposit due dates.
 - It does not handle purchase returns, discounts or debit notes. Correct the invoice entry, and check the treatment with your adviser.
 - It does not verify a PAN with the department. Each entry says whether a valid, operative PAN was given.
-- It does not apply the old non-filer higher rate (ss. 206AB / 206CCA) to past years. It does not cover non-resident sellers, e-commerce operators, or goods taxed under other TDS/TCS heads; those are flagged as outside, and no tax is worked out on them. It assumes your own business is resident in India.
+- It does not apply the old non-filer higher rate (ss. 206AB / 206CCA) to past years; each verdict dated before 1 April 2025 says so. It does not cover non-resident sellers, e-commerce operators, or goods taxed under other TDS/TCS heads; those are flagged as outside, and no tax is worked out on them. It assumes your own business is resident in India.
 - Years before 2022-23 are refused as outside its rule table.
 - Dates after 31 March 2027 are worked out with these rules but stamped as not checked, because a Finance Act may change them.
 - It prepares no return, certificate or challan.

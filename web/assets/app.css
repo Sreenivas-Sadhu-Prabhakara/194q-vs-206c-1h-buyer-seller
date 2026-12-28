@@ -60,8 +60,8 @@ select:disabled { opacity: .6; }
   border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
 .who-line, .cross { font-size: .9rem; color: var(--ink-2); margin: 6px 0 10px; }
 .counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 12px; }
-.counts .c { flex: 1 1 120px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 10px 12px; min-width: 0; }
-.counts .c .n { font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.counts .c { flex: 1 1 120px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 10px 12px; }
+.counts .c .n { font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.01em; white-space: nowrap; } /* a tile grows or wraps whole: an amount is never split */
 .counts .c .l { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
 .counts .c.red { border-left: 3px solid var(--bad); } .counts .c.red .n { color: var(--bad); }
 .counts .c.amber { border-left: 3px solid var(--warn); }
@@ -112,10 +112,11 @@ table.rules td:first-child { max-width: 52ch; }
   .tabs, .flash, #panel-record, form, td.acts, .lawnote { display: none !important; }
   .panel[hidden] { display: none; }
   table.rows { min-width: 0; font-size: .75rem; }
+  table.rows td.num, table.rows td[data-label="Date"] { white-space: nowrap; }
 }
 
 /* desktop ledger: numbers never break after "Rs" */
-@media (min-width: 701px) {
+@media screen and (min-width: 701px) { /* screen only: on paper the table must fit the page */
   table.rows { min-width: 940px; }
   table.rows td.num, table.rows th.num { padding-left: 16px; }
   table.rows td.num, table.rows th.num, table.rows td[data-label="Date"] { white-space: nowrap; font-size: .84rem; }

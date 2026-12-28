@@ -51,6 +51,14 @@ var Sources = map[string]string{
 	"forms":      "https://bcasonline.org/wp-content/uploads/2026/04/Convergence-Divergence-Provisions-Procedures-of-TDS-and-TCS-Changes-in-Income-Tax-Act-2025-vs-Income-Tax-Act-1961.pdf",
 	"circ132021": "https://taxguru.in/income-tax/summary-cbdt-circular-no-13-2021-section-194q.html",
 	"circ172020": "https://www.mondaq.com/india/tax-authorities/1616972/tcs-on-sale-of-goods-overview-and-faqs",
+	"nonFiler":   "https://taxguru.in/income-tax/budget-2025-removal-higher-tds-tcs-non-filers-april-2025.html",
+}
+
+// nonFilerNote marks what this tool does not check for dates before
+// 1 April 2025: the higher rate for a person taxed who had not filed returns.
+func nonFilerNote(who, section string) string {
+	return "Not checked by this tool: before " + TCSEndDate + " section " + section + " applied a higher rate where the " + who +
+		" had not filed income-tax returns (omitted from " + TCSEndDate + "). If the " + who + " was such a non-filer, the tax shown here is too low."
 }
 
 // Tri is a yes/no answer that may not have been given. Unknown is never
@@ -237,6 +245,8 @@ func Decide(c Case) (Verdict, error) {
 		v.Headline = "The buyer deducts TDS under " + v.Section
 		v.Reasons = append(v.Reasons, "The buyer's turnover was "+TurnoverTestText+", so the buyer deducts "+FormatRate(NormalBP)+" on the part of the year's purchases from this seller that exceeds Rs 50,00,000, at the time of credit or payment, whichever is earlier.")
 		if tcsRuns {
+			v.Unchecked = nonFilerNote("seller", "206AB")
+			v.Sources = append(v.Sources, Sources["nonFiler"])
 			v.Reasons = append(v.Reasons, "Section 206C(1H) still ran on this date, but the buyer's TDS takes precedence: the seller does not also collect TCS where the buyer has deducted. If the buyer failed to deduct, the seller's exemption is in doubt; get advice.")
 		} else {
 			v.Reasons = append(v.Reasons, "The seller collects nothing: TCS under section 206C(1H) does not apply to receipts on or after "+TCSEndDate+".")
@@ -273,7 +283,8 @@ func Decide(c Case) (Verdict, error) {
 	v.ReturnForm, v.Certificate = "Form 27EQ", "Form 27D"
 	v.Headline = "The seller collects TCS under section 206C(1H) (ended for receipts from " + TCSEndDate + ")"
 	v.Reasons = append(v.Reasons, "The seller's turnover was "+TurnoverTestText+" and the buyer does not deduct, so the seller collects "+FormatRate(NormalBP)+" on the part of the year's receipts from this buyer that exceeds Rs 50,00,000, at the time of receipt. The full amount received counts, GST included.")
-	v.Sources = append(v.Sources, Sources["tcsEnded"], Sources["circ172020"])
+	v.Unchecked = nonFilerNote("buyer", "206CCA")
+	v.Sources = append(v.Sources, Sources["tcsEnded"], Sources["circ172020"], Sources["nonFiler"])
 	return v, nil
 }
 
@@ -313,6 +324,7 @@ func RuleTable() []RuleRow {
 		{"Return and certificate: Form 26Q and 16A up to March 2026; Form 140 and 131 from April 2026 (TCS: Form 27EQ and 27D)", "by date of the entry", Sources["forms"]},
 		{"Invoice: counted without GST where GST is shown separately; advance: whole amount (CBDT Circular 13/2021, 1961 Act; not confirmed for the 2025 Act, check current rules)", "invoice value excl. GST / whole advance", Sources["circ132021"]},
 		{"206C(1H): the full amount received counts, GST included (CBDT Circular 17/2020)", "whole receipt", Sources["circ172020"]},
+		{"Higher rate for non-filers, section 206AB (TDS) and 206CCA (TCS): omitted from " + TCSEndDate + "; not applied by this tool, and every verdict for an earlier date says so", "not applied", Sources["nonFiler"]},
 		{"Rounding: this tool rounds tax to the paisa, half up, on each entry. It does not round to the rupee", "to the paisa", ""},
 	}
 }

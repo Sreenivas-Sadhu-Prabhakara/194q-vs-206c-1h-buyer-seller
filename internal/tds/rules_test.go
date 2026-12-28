@@ -45,6 +45,18 @@ func TestBuyerTDSTakesPrecedenceInTheOverlap(t *testing.T) {
 	if !strings.Contains(strings.Join(v.Reasons, " "), "precedence") {
 		t.Errorf("the verdict must say why the seller does not also collect: %v", v.Reasons)
 	}
+	// Review: the non-filer rate the tool does not apply must be marked on every
+	// verdict it could have changed, not only in the Rules tab.
+	if !strings.Contains(v.Unchecked, "206AB") {
+		t.Errorf("a 2024-25 buyer TDS verdict must flag the unchecked 206AB rate: %q", v.Unchecked)
+	}
+	tcs := decide(t, Case{Date: "2025-03-31", Facts: Facts{BuyerOver: No, SellerOver: Yes, SellerResident: Yes}})
+	if !strings.Contains(tcs.Unchecked, "206CCA") {
+		t.Errorf("a 206C(1H) verdict must flag the unchecked 206CCA rate: %q", tcs.Unchecked)
+	}
+	if now := decide(t, Case{Date: "2025-04-01", Facts: Facts{BuyerOver: Yes, SellerResident: Yes}}); now.Unchecked != "" {
+		t.Errorf("206AB was omitted from 1 April 2025: no flag wanted, got %q", now.Unchecked)
+	}
 }
 
 // Failure mode 3: wrong Act, section or form either side of 1 April 2026.
