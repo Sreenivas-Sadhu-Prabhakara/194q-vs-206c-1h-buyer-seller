@@ -122,3 +122,4 @@ table.rules td:first-child { max-width: 52ch; }
   table.rows td[data-label="Entry"] { min-width: 210px; }
 }
 .topbar .brand, .topbar a.home { white-space: nowrap; flex: none; }
+.foot p { margin: 0; }

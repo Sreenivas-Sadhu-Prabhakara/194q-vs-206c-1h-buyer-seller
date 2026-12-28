@@ -1,0 +1,4 @@
+/* The explainer's few additions to the shared kit. */
+.tablewrap { overflow-x: auto; max-width: 100%; }
+.tablewrap table { min-width: 560px; }
+.foot p { margin: 0; }
