@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>194Q vs 206C(1H) Buyer/Seller TDS-TCS Decider &amp; Ledger · Open MSME</title>
+<meta name="description" content="A free, offline tool for Indian traders that decides whether the buyer must deduct 0.1% TDS on purchase of goods (section 194Q, now section 393 of the Income-tax Act 2025), finds the rupee where the Rs 50 lakh threshold bites, and keeps a per-party ledger with the tax due on the next invoice.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> 194Q TDS Ledger <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Tax · India · goods bought and sold</p>
+    <h1>Who deducts tax on a big purchase of goods, and how much on the next invoice</h1>
+    <p class="lede">Once one buyer's purchases from one seller pass Rs 50 lakh in a year, a buyer whose turnover was over Rs 10 crore deducts 0.1% on the excess. This tool decides who acts, finds the rupee where the threshold bites, applies the right rate and section for the date, and keeps a per-party ledger. It runs on your own machine.</p>
+    <div class="who">
+      <span class="pill">Traders, manufacturers, wholesalers</span>
+      <span class="pill reg">s. 194Q · s. 393(1) Sl. 8(ii) · s. 206C(1H) (ended)</span>
+      <span class="pill">One binary, nothing sent anywhere</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>The question has changed</h2>
+    <p>For years the hard part was the overlap. On the same sale the buyer might owe 0.1% TDS under section 194Q and the seller 0.1% TCS under section 206C(1H), with the buyer's TDS taking precedence. Both sides routinely taxed the same rupee twice, or neither taxed it, and then argued over Form 26AS.</p>
+    <p>That overlap is over for current trade. <strong>Section 206C(1H) does not apply to receipts on or after 1 April 2025.</strong> And from <strong>1 April 2026</strong> the buyer's TDS sits in <strong>section 393(1), Table Sl. No. 8(ii) of the Income-tax Act 2025</strong>: payment code 1031, quarterly return Form 140 (was 26Q), certificate Form 131 (was 16A). The rate (0.1%), the Rs 50 lakh threshold and the Rs 10 crore buyer turnover test carried over unchanged. Credits and payments up to 31 March 2026 stay under the 1961 Act and its forms, including when they are corrected later.</p>
+    <p>The tool still decides the old overlap for receipts from 1 April 2022 to 31 March 2025, so that past years can be reconciled.</p>
+
+    <h2>What it does</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Decides who acts</h3><p>From the date, the buyer's turnover bracket, the seller's (needed only before April 2025), residency and PAN. Every answer names the Act, the section, the rule it came from and the source. An unknown turnover gives "cannot decide yet", never "nothing to deduct".</p></div>
+      <div class="feat"><h3>Finds the rupee where it bites</h3><p>Only the part of the year's value from one party that exceeds Rs 50,00,000 is taxed. The ledger names the entry on which the threshold was crossed and how much of it is above.</p></div>
+      <div class="feat"><h3>Applies the right rate</h3><p>0.1%, or 5% where the seller gave no valid PAN (section 397(2), earlier 206AA). For old 206C(1H) receipts the no-PAN rate was 1% (206CC). The old "no-PAN 5%/1%" pairing is out of date for current trade.</p></div>
+      <div class="feat"><h3>Keeps a per-party ledger</h3><p>Append-only, by financial year. It shows tax due, tax deducted, any shortfall, and the tax on the next invoice. A correction is a new entry, and you are shown every other entry it changes before you save.</p></div>
+    </div>
+
+    <h2>Worked example (made up)</h2>
+    <p>The names and figures here are invented to show the shape. Do not copy them. Your business had turnover over Rs 10 crore in 2025-26 and buys from a resident supplier, "Example Traders", in 2026-27. No GST is shown inside these figures, because GST shown separately on the invoice is not counted.</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Worked example">
+    <table class="breakdown">
+      <thead><tr><th>Invoice</th><th class="num">Value</th><th class="num">Counted before it</th><th class="num">Above Rs 50 L</th><th class="num">Rate</th><th class="num">Tax due</th></tr></thead>
+      <tbody>
+        <tr><td>10 Apr 2026</td><td class="num">30,00,000</td><td class="num">0</td><td class="num">0</td><td class="num">0.1%</td><td class="num">0.00</td></tr>
+        <tr><td>10 May 2026</td><td class="num">25,00,000</td><td class="num">30,00,000</td><td class="num">5,00,000</td><td class="num">0.1%</td><td class="num">500.00</td></tr>
+        <tr><td>10 Jun 2026, no PAN</td><td class="num">10,00,000</td><td class="num">55,00,000</td><td class="num">10,00,000</td><td class="num">5%</td><td class="num">50,000.00</td></tr>
+        <tr class="total"><td>Year so far</td><td class="num">65,00,000</td><td></td><td class="num">15,00,000</td><td></td><td class="num">50,500.00</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The threshold bites inside the May invoice: its first Rs 20,00,000 brings the year to Rs 50,00,000, and the remaining Rs 5,00,000 is taxed. If only Rs 500 was actually deducted, the ledger shows Rs 50,000 short and warns that interest at 1% a month or part of a month (section 398) is already running. The tool does not work that interest out. The next invoice of Rs 3,00,000, with a valid PAN, carries Rs 300.</p>
+    <p>Now suppose the April invoice was really Rs 40,00,000. You record a correction, and before it saves the tool shows that the May invoice's tax rises from Rs 500 to Rs 1,500. The original entry stays on the record, marked as replaced.</p>
+
+    <h2>How to run it</h2>
+    <p>You need Go 1.25 or later. There are no other dependencies.</p>
+<pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/194q-vs-206c-1h-buyer-seller
+cd 194q-vs-206c-1h-buyer-seller
+go run . -addr 127.0.0.1:8080 -data ./194q-vs-206c-1h-buyer-seller-data.json</code></pre>
+    <p>Open <code>http://127.0.0.1:8080</code>. The ledger is one JSON file that only your user account can read. Back it up like any accounts file. The tool makes no network connection.</p>
+
+    <h2>What it does not do</h2>
+    <ul>
+      <li>It works out no interest, late fee or deposit due date, and prepares no return or certificate.</li>
+      <li>It does not handle purchase returns or discounts, check a PAN with the department, apply the old non-filer rate (206AB/206CCA) to past years, or cover non-resident sellers and goods under other TDS/TCS heads.</li>
+      <li>How GST and advances are counted follows CBDT Circular 13/2021, issued under the 1961 Act. Whether the same treatment holds under the 2025 Act has not been confirmed: check current rules.</li>
+      <li>Rules were checked on 22 December 2026 for dates up to 31 March 2027. Later dates are worked out but stamped as not checked.</li>
+      <li>It is a working aid, not tax advice. It does not make anyone compliant.</li>
+    </ul>
+    <p>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a>, free and open-source software for small businesses in India and the Philippines. MIT licence.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> · MIT licence</span>
+    <span>No tracking, no network calls, no account.</span>
+  </div>
+</footer>
+<script src="assets/ui.js"></script>
+</body>
+</html>

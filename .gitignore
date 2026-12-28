@@ -1,0 +1,17 @@
+# the built binary
+/194q-vs-206c-1h-buyer-seller
+/194q-vs-206c-1h-buyer-seller.exe
+
+# the ledger: your trading figures with named parties, never commit them
+*-data.json
+*-data.json.tmp-*
+
+# local scratch (test runs, gate logs)
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

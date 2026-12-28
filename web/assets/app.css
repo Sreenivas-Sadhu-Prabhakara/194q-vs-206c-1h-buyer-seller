@@ -1,0 +1,124 @@
+/* 194Q TDS Decider & Ledger: the components the shared kit does not carry.
+   Built from the kit's tokens so light and dark both work. No inline styles:
+   the page's policy is style-src 'self'. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 28px 0 8px; font-size: 1rem; }
+.panel p.hint { font-size: .86rem; color: var(--ink-3); max-width: 72ch; margin: 0 0 14px; }
+.hint em { font-style: normal; font-weight: 700; color: var(--ink-2); }
+
+.lawnote { margin: 22px 0 0; padding: 14px 16px; border-radius: var(--radius); font-size: .9rem; color: var(--ink-2);
+  background: color-mix(in srgb, var(--tool) 7%, var(--surface)); border: 1px solid color-mix(in srgb, var(--tool) 30%, var(--line));
+  border-left: 4px solid var(--tool); }
+.lawnote strong { display: block; color: var(--ink); margin-bottom: 4px; }
+
+.flash { font-size: .9rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+.empty { font-size: .92rem; color: var(--ink-3); }
+
+/* forms */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.grid2 .span2 { grid-column: 1 / -1; }
+@media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+input[type=date] { width: 100%; font: inherit; font-size: .95rem; padding: 10px 13px; border-radius: 9px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); }
+select:disabled { opacity: .6; }
+.checks { display: grid; gap: 8px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; color: var(--ink-2); cursor: pointer; }
+.check input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--tool); flex: none; }
+.check[hidden] { display: none; }
+
+/* verdict */
+.verdict { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin: 0 0 14px; background: var(--surface); border-left: 4px solid var(--line-2); }
+.verdict .headline { margin: 0 0 8px; font-weight: 700; font-size: 1.02rem; }
+.verdict.who-buyer-deducts, .verdict.who-seller-collects { border-left-color: var(--tool); }
+.verdict.who-undecided { border-left-color: var(--bad); }
+.verdict.who-undecided .headline { color: var(--bad); }
+.verdict.who-outside { border-left-color: var(--warn); }
+.verdict .sub { margin: 0; font-size: .85rem; color: var(--ink-3); }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0; font-size: .88rem; }
+.facts dt { color: var(--ink-3); }
+.facts dd { margin: 0; color: var(--ink); }
+@media (max-width: 480px) { .facts { grid-template-columns: 1fr; } .facts dd { margin-bottom: 6px; } }
+.missing { border: 1px solid color-mix(in srgb, var(--bad) 40%, var(--line)); border-radius: 8px; padding: 10px 12px; margin: 8px 0; font-size: .9rem; color: var(--ink); }
+.missing ul { margin: 6px 0 0; padding-left: 20px; }
+.warnline { font-size: .87rem; color: var(--ink); border-left: 3px solid var(--warn); padding: 6px 10px; margin: 8px 0;
+  background: var(--surface-2); border-radius: 0 6px 6px 0; }
+.verdict ol { margin: 8px 0; padding-left: 20px; font-size: .87rem; color: var(--ink-2); }
+.srcs { font-size: .82rem; color: var(--ink-2); word-break: break-word; }
+.result-primary .sub.warnline { color: var(--ink); }
+
+/* the ledger */
+.year { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin: 0 0 20px; background: var(--surface-2); }
+.year .verdict { background: var(--surface); }
+.yhead { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; margin-bottom: 10px; }
+.yhead h3 { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.basis { display: inline-block; font-family: var(--mono); font-size: .72rem; padding: 2px 7px; border-radius: 5px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+.who-line, .cross { font-size: .9rem; color: var(--ink-2); margin: 6px 0 10px; }
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 12px; }
+.counts .c { flex: 1 1 120px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 10px 12px; min-width: 0; }
+.counts .c .n { font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.counts .c .l { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.counts .c.red { border-left: 3px solid var(--bad); } .counts .c.red .n { color: var(--bad); }
+.counts .c.amber { border-left: 3px solid var(--warn); }
+.counts .c.green { border-left: 3px solid var(--ok); } .counts .c.green .n { color: var(--ok); }
+
+.tablewrap { overflow-x: auto; }
+table.rows { min-width: 900px; background: var(--surface); }
+table.rows td .sub2, table.stack td .sub2 { display: block; font-size: .76rem; color: var(--ink-3); max-width: 34ch; }
+table.breakdown td.num .sub2 { margin-left: auto; }
+td.acts { white-space: nowrap; }
+td.acts button, .voidform button { font: inherit; font-size: .78rem; cursor: pointer; padding: 4px 9px; border-radius: 7px; margin: 0 4px 4px 0;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+td.acts button:hover { color: var(--ink); border-color: var(--ink-3); }
+td.acts button.danger:hover, .voidform button { color: var(--bad); border-color: var(--bad); }
+.voidform { display: grid; gap: 6px; margin-top: 6px; white-space: normal; }
+.voidform label { font-size: .78rem; color: var(--ink-2); }
+.voidform input { padding: 6px 8px; font-size: .85rem; }
+tr.gone td { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--line-2); }
+.log { margin-top: 26px; }
+.log table { margin-top: 10px; }
+
+.correcting { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 14px;
+  margin: 0 0 12px; border-radius: 8px; border: 1px solid var(--warn); background: var(--surface-2); font-size: .9rem; color: var(--ink); }
+.correcting[hidden], .confirm[hidden] { display: none; }
+.confirm { margin-top: 18px; padding: 14px 16px; border-radius: var(--radius); border: 1px solid var(--bad); background: var(--surface-2); }
+.confirm p { margin: 0 0 10px; font-size: .9rem; color: var(--ink); }
+
+table.rules td:first-child { max-width: 52ch; }
+
+/* On a phone every table row becomes a stacked card with its labels:
+   no number is cut mid-digit and no button sits off the right edge. */
+@media (max-width: 700px) {
+  table.stack, table.rows { min-width: 0; }
+  table.stack thead { display: none; }
+  table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+  table.stack tr { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 10px; padding: 6px 10px; background: var(--surface); }
+  table.stack td { display: flex; justify-content: space-between; gap: 12px; border: none; padding: 4px 0; text-align: right; }
+  table.stack td.num { text-align: right; }
+  table.stack td::before { content: attr(data-label); flex: none; text-align: left; color: var(--ink-3); font-size: .8rem; font-family: var(--sans); }
+  table.stack td > span:first-child { margin-left: auto; }
+  table.stack td .sub2 { max-width: none; }
+  table.stack td[data-label="Entry"], table.stack td[data-label="Detail"], table.stack td[data-label="Rule"] { flex-direction: column; text-align: left; gap: 2px; }
+  table.stack td[data-label="Entry"] > span:first-child { margin-left: 0; }
+  .tablewrap { overflow-x: visible; }
+}
+
+@media print {
+  .tabs, .flash, #panel-record, form, td.acts, .lawnote { display: none !important; }
+  .panel[hidden] { display: none; }
+  table.rows { min-width: 0; font-size: .75rem; }
+}
+
+/* desktop ledger: numbers never break after "Rs" */
+@media (min-width: 701px) {
+  table.rows { min-width: 940px; }
+  table.rows td.num, table.rows th.num { padding-left: 16px; }
+  table.rows td.num, table.rows th.num, table.rows td[data-label="Date"] { white-space: nowrap; font-size: .84rem; }
+  table.rows td[data-label="Entry"] { min-width: 210px; }
+}
+.topbar .brand, .topbar a.home { white-space: nowrap; flex: none; }

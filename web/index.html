@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>194Q vs 206C(1H) Buyer/Seller TDS-TCS Decider &amp; Ledger · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> 194Q TDS Ledger <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your ledger is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Tax · India · goods bought and sold</p>
+    <h1>Who deducts tax on a big purchase of goods, and how much on the next invoice</h1>
+    <p class="lede">Once one buyer's purchases from one seller pass Rs 50 lakh in a year, a buyer whose turnover was over Rs 10 crore deducts 0.1% on the excess. This tool decides who acts, finds the rupee where the threshold bites, applies the right rate and section for the date, and keeps a per-party ledger.</p>
+    <div class="who">
+      <span class="pill">Traders, manufacturers, wholesalers</span>
+      <span class="pill reg">s. 194Q (1961 Act) · s. 393(1) Sl. 8(ii) (2025 Act) · s. 206C(1H) (ended)</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <div class="lawnote" role="note">
+    <strong>The law has moved since this question was usually asked.</strong>
+    Seller TCS under section 206C(1H) does not apply to receipts on or after 1 April 2025, so for current trade there is no buyer-versus-seller overlap left: only the buyer can owe. For credits or payments on or after 1 April 2026, section 194Q is replaced by section 393(1), Table Sl. No. 8(ii) of the Income-tax Act 2025 (payment code 1031, return Form 140, certificate Form 131). Earlier dates keep the 1961 Act's sections and forms, including for corrections.
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="decide" aria-pressed="true">Decide one case</button>
+    <button type="button" data-tab="ledger" aria-pressed="false">Party ledger</button>
+    <button type="button" data-tab="record" aria-pressed="false">Record an entry</button>
+    <button type="button" data-tab="rules" aria-pressed="false">Rules &amp; sources</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── decide ───────── -->
+  <section class="card panel" id="panel-decide">
+    <h2>Who must deduct or collect, and how much?</h2>
+    <p class="hint">One transaction, nothing saved. Use the ledger to keep a running total per party.</p>
+    <form id="decide-form" class="grid2" novalidate>
+      <div class="field">
+        <label for="d-date">Date <span class="hint">the earlier of invoice booked and payment made. Leave blank for today</span></label>
+        <div class="inp"><input type="date" id="d-date"></div>
+      </div>
+      <div class="field">
+        <label for="d-buyer">Buyer's turnover in the preceding year <span class="hint">over Rs 10 crore?</span></label>
+        <select id="d-buyer">
+          <option value="">Not known</option>
+          <option value="yes">Over Rs 10 crore</option>
+          <option value="no">Rs 10 crore or less</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="d-seller">Seller's turnover in the preceding year <span class="hint">matters only before 1 April 2025</span></label>
+        <select id="d-seller">
+          <option value="">Not known</option>
+          <option value="yes">Over Rs 10 crore</option>
+          <option value="no">Rs 10 crore or less</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="d-resident">Is the seller resident in India?</label>
+        <select id="d-resident">
+          <option value="">Not known</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="d-before">Already counted this year with this party <span class="hint">Rs, before this one</span></label>
+        <div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="d-before" placeholder="e.g. 45,00,000" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="d-amount">This invoice, advance or receipt <span class="hint">Rs, excluding GST shown separately on an invoice</span></label>
+        <div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="d-amount" placeholder="e.g. 10,00,000" autocomplete="off"></div>
+      </div>
+      <div class="field checks span2">
+        <label class="check"><input type="checkbox" id="d-nopan"> The person taxed has not given a valid, operative PAN <span class="hint">(the seller for TDS, the buyer for TCS)</span></label>
+        <label class="check"><input type="checkbox" id="d-other"> TDS or TCS already applies to this transaction under another provision</label>
+      </div>
+      <div class="btnrow span2"><button class="btn primary" type="submit">Decide</button></div>
+    </form>
+    <div id="decide-out" aria-live="polite"></div>
+  </section>
+
+  <!-- ───────── ledger ───────── -->
+  <section class="card panel" id="panel-ledger" hidden>
+    <h2>Per-party ledger, by financial year</h2>
+    <p class="hint">Every figure here is worked out again from the entries each time, in the order of their dates, not the order you typed them. Nothing is edited or deleted: a correction is a new entry that replaces an old one, and both stay on the record.</p>
+    <div id="years"></div>
+
+    <h3 class="sub" id="next-h">Tax on the next invoice</h3>
+    <form id="next-form" class="grid2" novalidate aria-labelledby="next-h">
+      <div class="field">
+        <label for="n-party">Party</label>
+        <select id="n-party"><option value="">Choose a party</option></select>
+      </div>
+      <div class="field">
+        <label for="n-date">Invoice date <span class="hint">blank for today</span></label>
+        <div class="inp"><input type="date" id="n-date"></div>
+      </div>
+      <div class="field">
+        <label for="n-amount">Invoice value <span class="hint">Rs, excluding GST shown separately</span></label>
+        <div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="n-amount" placeholder="e.g. 3,00,000" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="n-adv">Part already paid in advance <span class="hint">Rs, counted when it was paid</span></label>
+        <div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="n-adv" placeholder="0" autocomplete="off"></div>
+      </div>
+      <div class="field checks span2">
+        <label class="check"><input type="checkbox" id="n-nopan"> No valid, operative PAN from the person taxed</label>
+      </div>
+      <div class="btnrow span2"><button class="btn primary" type="submit">Work it out</button></div>
+    </form>
+    <div id="next-out" aria-live="polite"></div>
+
+    <details class="assumptions log">
+      <summary>Every entry ever made, including replaced and cancelled ones</summary>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="All entries">
+        <table class="breakdown stack" id="log-table">
+          <thead><tr><th>#</th><th>Recorded</th><th>What</th><th>Detail</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- ───────── record ───────── -->
+  <section class="card panel" id="panel-record" hidden>
+    <h2>Record an entry</h2>
+    <p class="hint">Three kinds of entry: a party, a turnover answer for a year, and an invoice or payment. Each is stamped with the time you record it, which is kept apart from the date the invoice or payment carries.</p>
+
+    <h3 class="sub">1 · A party</h3>
+    <form id="party-form" class="grid2" novalidate>
+      <div class="field">
+        <label for="p-name">Name</label>
+        <div class="inp"><input type="text" id="p-name" placeholder="as on their invoices" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="p-role">You…</label>
+        <select id="p-role">
+          <option value="">Choose</option>
+          <option value="supplier">buy goods from them (supplier)</option>
+          <option value="customer">sell goods to them (customer)</option>
+        </select>
+      </div>
+      <p class="hint span2" id="p-similar" hidden></p>
+      <div class="btnrow span2"><button class="btn primary" type="submit">Add party</button></div>
+    </form>
+
+    <h3 class="sub">2 · Turnover answer for a year</h3>
+    <p class="hint">For trade in the year you name, was the turnover in the year <em>before</em> it over Rs 10 crore? Recording a new answer replaces the old one from then on, and you are shown every entry whose tax that changes first.</p>
+    <form id="fact-form" class="grid2" novalidate>
+      <div class="field">
+        <label for="f-whose">Whose turnover</label>
+        <select id="f-whose"><option value="0">Your own business</option></select>
+      </div>
+      <div class="field">
+        <label for="f-fy">For trade in the year <span class="hint">e.g. 2026-27</span></label>
+        <div class="inp"><input type="text" id="f-fy" placeholder="2026-27" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="f-over">Turnover in the year before</label>
+        <select id="f-over">
+          <option value="">Not known</option>
+          <option value="yes">Over Rs 10 crore</option>
+          <option value="no">Rs 10 crore or less</option>
+        </select>
+      </div>
+      <div class="field" id="f-resident-field" hidden>
+        <label for="f-resident">Is this supplier resident in India?</label>
+        <select id="f-resident">
+          <option value="">Not known</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+      </div>
+      <div class="btnrow span2"><button class="btn primary" type="submit">Record answer</button></div>
+    </form>
+
+    <h3 class="sub" id="m-h">3 · An invoice or payment</h3>
+    <div class="correcting" id="m-correcting" hidden>
+      <span id="m-correcting-text"></span>
+      <button class="btn ghost" type="button" id="m-cancel-correct">Stop correcting</button>
+    </div>
+    <form id="money-form" class="grid2" novalidate aria-labelledby="m-h">
+      <div class="field">
+        <label for="m-party">Party</label>
+        <select id="m-party"><option value="">Choose a party</option></select>
+      </div>
+      <div class="field">
+        <label for="m-kind">Kind</label>
+        <select id="m-kind">
+          <option value="invoice">Invoice booked (credited)</option>
+          <option value="payment">Payment made or received</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="m-date">Date on the invoice or payment <span class="hint">blank for today</span></label>
+        <div class="inp"><input type="date" id="m-date"></div>
+      </div>
+      <div class="field">
+        <label for="m-ref">Invoice or voucher number</label>
+        <div class="inp"><input type="text" id="m-ref" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="m-amount" id="m-amount-label">Invoice value, excluding GST shown separately <span class="hint">Rs</span></label>
+        <div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="m-amount" autocomplete="off"></div>
+      </div>
+      <div class="field" id="m-adv-field">
+        <label for="m-adv">Part already paid in advance <span class="hint">Rs, recorded as an advance payment</span></label>
+        <div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="m-adv" placeholder="0" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="m-deducted">Tax actually deducted or collected on it <span class="hint">Rs, as booked</span></label>
+        <div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="m-deducted" placeholder="0" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="m-note">Note</label>
+        <div class="inp"><input type="text" id="m-note" autocomplete="off"></div>
+      </div>
+      <div class="field checks span2">
+        <label class="check" id="m-advance-label" hidden><input type="checkbox" id="m-advance"> Paid or received <strong>before</strong> any invoice for it (an advance)</label>
+        <label class="check"><input type="checkbox" id="m-nopan"> No valid, operative PAN from the person taxed</label>
+        <label class="check"><input type="checkbox" id="m-other"> TDS or TCS applies to this under another provision</label>
+      </div>
+      <div class="field span2" id="m-reason-field" hidden>
+        <label for="m-reason">Why is the earlier entry being corrected?</label>
+        <div class="inp"><input type="text" id="m-reason" autocomplete="off"></div>
+      </div>
+      <div class="btnrow span2"><button class="btn primary" type="submit" id="m-submit">Record</button></div>
+    </form>
+
+    <div class="confirm" id="confirm" hidden>
+      <p><strong>This entry changes the tax due on entries already recorded.</strong> Check each one before you save. Tax already deducted on them stays as booked; any difference shows as a shortfall or excess.</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Entries this changes">
+        <table class="breakdown stack"><thead><tr><th>#</th><th>Party</th><th>Date</th><th>Ref</th><th class="num">Tax due now</th><th class="num">After saving</th></tr></thead><tbody id="confirm-rows"></tbody></table>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="button" id="confirm-yes">Save anyway</button><button class="btn ghost" type="button" id="confirm-no">Go back</button></div>
+    </div>
+  </section>
+
+  <!-- ───────── rules ───────── -->
+  <section class="card panel prose" id="panel-rules" hidden>
+    <h2>The rules this tool applies</h2>
+    <p>Every figure below lives in one file of the source (<code>internal/tds/rules.go</code>). They are compiled in, not editable on screen, so that a rate changed later cannot silently re-read past entries. They were checked on <span id="r-checked"></span>. A date after <span id="r-through"></span> is still worked out, but stamped as not checked.</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Rules">
+      <table class="breakdown stack rules">
+        <thead><tr><th>Rule</th><th>Figure</th><th>Source</th></tr></thead>
+        <tbody id="rules-rows"></tbody>
+      </table>
+    </div>
+    <h3>What this tool does not do</h3>
+    <ul>
+      <li>It does not work out interest for late deduction or deposit, the late-statement fee, or deposit due dates.</li>
+      <li>It does not handle purchase returns, discounts or debit notes: record a correction to the invoice instead, and check the treatment with your adviser.</li>
+      <li>It does not check a PAN with the department. You say whether a valid, operative PAN was given, entry by entry.</li>
+      <li>It does not apply the old higher rate for non-filers (sections 206AB and 206CCA) to past years, or cover purchases from non-residents, e-commerce operators or goods under other TCS heads.</li>
+      <li>Years before 2022-23 are outside its rule table and are refused.</li>
+      <li>It prepares no return and no certificate. Form names are shown so you file under the right one.</li>
+    </ul>
+    <p>Related Open MSME tools: <a href="https://sreenivas-sadhu-prabhakara.github.io/tds-section-rate-picker-pan-206ab/">TDS section &amp; rate picker</a> for other kinds of payment, and <a href="https://sreenivas-sadhu-prabhakara.github.io/quarterly-tax-set-aside-tax-jar/">Quarterly tax set-aside</a>.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a>. MIT licence. Your ledger stays in one file on this machine.</span>
+    <span>A working aid, not tax advice. It does not make anyone compliant.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
